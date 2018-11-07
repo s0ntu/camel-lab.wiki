@@ -1,8 +1,8 @@
-## Intro
+# What is this about?
 This is simple step by step guide to learn [Apache Camel](http://camel.apache.org/)
 
 
-## Why Camel?
+# Why Camel?
 Long story short, Apache Camel helps integrate heterogeneous software applications.
 
 * The software applications those got developed in different times, with different problems to solve may have evolved and now need to work with each other, which never got thought when those applications being initially developed.
@@ -15,7 +15,7 @@ Long story short, Apache Camel helps integrate heterogeneous software applicatio
 
 Apart from being used as integration mechanism across heterogeneous applications, Camel's APIs can be leveraged internal to an application as well. 
 
-## What is Apache Camel?
+# What is Apache Camel?
 
 The [Wikipedia definition](https://en.wikipedia.org/wiki/Apache_Camel) says - 
 _Apache Camel is an open source framework for message-oriented middleware with a rule-based routing and mediation engine that provides a Java object-based implementation of the Enterprise Integration Patterns using an application programming interface (or declarative Java domain-specific language) to configure routing and mediation rules._
@@ -35,7 +35,7 @@ It does this by providing:
   EIPs and transports together
 ```
 
-## Apache Camel and Enterprise Integration Patterns
+# Apache Camel and Enterprise Integration Patterns
 
 
 
