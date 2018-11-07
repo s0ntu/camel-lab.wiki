@@ -11,6 +11,10 @@ Long story short, Apache Camel helps integrate heterogeneous software applicatio
 
 * Or may be there is an old suite of applications which have been serving the organisation for over a decade now, but some part of that application is not up-market(e.g. old GUI, CORBA, SOAP etc), and the organisation decided to get some latest of-the-shelf solutions just for those part, but don't want to touch the core part of the legacy application. 
 
+* There could be many more such reasons, for which Camel comes to rescue.
+
+Apart from being used as integration mechanism across heterogeneous applications, Camel's APIs can be leveraged internal to an application as well. 
+
 
 
 
