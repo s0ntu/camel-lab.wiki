@@ -35,6 +35,9 @@ It does this by providing:
   EIPs and transports together
 ```
 
+[Apache Camel Books](http://camel.apache.org/books.html)
+
+
 # Apache Camel and Enterprise Integration Patterns
 
 
