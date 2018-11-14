@@ -40,8 +40,66 @@ It does this by providing:
 
 # Apache Camel and Enterprise Integration Patterns
 
+ToDo...
+
+# The application flow
+
+Below example shows a simple use-case, to copy a set of files from source-directory to target-directory. However the important point to consider is the steps being performed around the CamelContext, which remains same for more complex scenarios. That is - 
+
+1. Create a CamelContext
+2. Add end-points and components
+3. Add routes to CamelContext to connect end-points
+4. Invoke start() on CamelContext
+   1. start() does not block
+   2. it starts threads internal to each Component and Endpoint.
+   3. and start() returns
+   4. the internal threads those invoked by start() are used to process sending, receiving and processing of messages in endpoints.
+5. Invoke stop() on CamelContext
+   1. stop() waits for the internal threads invoked by start() to complete or terminates on timeout and returns.
 
 
+```java
+    // Step 1: Create camel context
+    CamelContext camelContext = new DefaultCamelContext();
+
+    // Step 2: Add Routes to the camel context
+    camelContext.addRoutes(new RouteBuilder() {
+      public void configure() {
+        from("file:tmp/sourceDir?noop=true")
+            .to("file:tmp/targetDir");
+      }
+    });
+
+    // Step 3: Non-blocking starts internal threads
+    camelContext.start();
+
+    TimeUnit.SECONDS.sleep(10); // Letting threads invoked by start() to complete
+
+    // Step 4: Waits/terminates the threads initiated by start() and returns
+    camelContext.stop();
+```
+[Code Link](https://github.com/s0ntu/camel-lab/blob/master/simple-examples/src/main/java/com/sontu/camel/ex1/simplelifecycle/FileCopy.java)
+
+
+# The Log Component
+
+The log component logs message exchanges to the underlying logging mechanism, Camel uses slf4j.
+
+Reference - http://camel.apache.org/log.html
+
+## Uri Format
+
+```
+log:logginCategory[?options]
+e.g.
+.to("log:com.mycompany.order?level=DEBUG&groupInterval=10000&groupDelay=60000&groupActiveOnly=false")
+```
+*loggingCategory* 
+* is the name of the loggingCategory to use, e.g. _com.preet.camel_
+
+*options* 
+* The options could be provided like - _?option=value&option=value&..._
+* e.g. level, logger groupInterval etc., details as provided at the reference 
 
 ***
 
